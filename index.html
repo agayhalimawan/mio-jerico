@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#100E22">
+<title>MIO.JERICO</title>
+<meta name="description" content="Game balap malam: Jerico, Mio merah, dan emak-emak sein kiri belok kanan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239C1A20'/%3E%3Cpath d='M7 23V9l9 9 9-9v14' fill='none' stroke='%23FFB02E' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./css/style.css">
+<script defer src="./js/config.js"></script>
+<script defer src="./js/rider-manifest.js"></script>
+<script defer src="./js/audio.js"></script>
+<script defer src="./js/road.js"></script>
+<script defer src="./js/scenery.js"></script>
+<script defer src="./js/rider.js"></script>
+<script defer src="./js/obstacles.js"></script>
+<script defer src="./js/meme-card.js"></script>
+<script defer src="./js/app.js"></script>
+</head>
+<body data-screen="load">
+<main id="cabinet">
+  <section id="stage" aria-label="Layar game">
+    <canvas id="game"></canvas>
+
+    <div id="hud">
+      <div class="h-score"><b id="h-score">0</b><span id="h-km">0,00 km</span></div>
+      <div class="h-combo" id="h-combo" hidden><b>×2</b><i></i></div>
+      <div class="h-speed"><b id="h-speed">0</b><span>km/j</span></div>
+      <div class="h-buffs" id="h-buffs"></div>
+      <div class="h-btns">
+        <button id="b-pause" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+        <button class="b-sound" aria-label="Mode suara"></button>
+      </div>
+    </div>
+
+    <div id="pads">
+      <div class="pad-l"><button data-pad="left" aria-label="Kiri">◄</button><button data-pad="right" aria-label="Kanan">►</button></div>
+      <div class="pad-r"><button data-pad="horn" class="p-horn">TIN!</button><button data-pad="wheelie" class="p-wheel">WHEELIE<i id="p-stam"></i></button></div>
+    </div>
+
+    <div id="menu" class="screen">
+      <header><h1 id="t-title">MIO.JERICO</h1><p id="t-sub"></p></header>
+      <div class="menu-b">
+        <div class="garage">
+          <div class="skins" role="group" aria-label="Pilih baju"><button data-skin="adidas">Adidas merah</button><button data-skin="pramuka">Pramuka + helm</button></div>
+          <button id="b-shoe" class="mini"></button><button class="b-sound mini" aria-label="Mode suara"></button>
+        </div>
+        <div class="go"><button id="b-gas" class="primary">GAS POL<small id="best">Belum ada rekor</small></button><button id="b-chill">CHILL CRUISE<small>Anti game over</small></button></div>
+        <p class="tip" id="tip"></p>
+      </div>
+    </div>
+
+    <div id="paused" class="screen"><h2>Ngopi dulu</h2><div class="stack"><button id="b-resume" class="primary">LANJUT GAS</button><button id="b-quit">KE GARASI</button></div></div>
+
+    <div id="over" class="screen">
+      <img id="card" alt="Kartu Berita Malam">
+      <div class="over-b"><button id="b-again" class="primary">GAS LAGI</button><button id="b-save">SAVE MEME PNG</button><button id="b-copy">COPY CAPTION</button><button id="b-home" class="mini">Garasi</button></div>
+    </div>
+
+    <dialog id="modal"><img id="big" alt="Kartu Berita Malam ukuran penuh"><p>iPhone: tahan gambar, lalu pilih “Simpan ke Foto”.</p><div><a id="dl" class="btn primary" download="mio-jerico-berita-malam.png">DOWNLOAD PNG</a><button id="b-close">TUTUP</button></div></dialog>
+    <dialog id="capbox"><p>Salin manual ya:</p><textarea id="cap" rows="6" readonly></textarea><button id="b-capclose">TUTUP</button></dialog>
+    <div id="note" role="status"></div>
+  </section>
+
+  <aside id="rail" aria-label="Telemetri">
+    <canvas id="portrait" aria-label="Ekspresi Jerico"></canvas>
+    <p id="mood">Nyengir santai</p>
+    <canvas id="gauge" aria-label="Speedometer"></canvas>
+    <div class="bar"><span>Jengat</span><div><i id="r-pitch"></i><em></em></div></div>
+    <div class="bar"><span>Tenaga</span><div><i id="r-stam"></i></div></div>
+    <dl><div><dt>Skor</dt><dd id="r-score">0</dd></div><div><dt>Rekor</dt><dd id="r-best">0</dd></div><div><dt>Combo</dt><dd id="r-combo">×1</dd></div><div><dt>Jarak</dt><dd id="r-km">0,00 km</dd></div></dl>
+    <div id="r-buffs"></div>
+    <div class="skins" role="group" aria-label="Pilih baju"><button data-skin="adidas">Adidas</button><button data-skin="pramuka">Pramuka</button></div>
+    <button class="b-sound" aria-label="Mode suara"></button>
+    <ul class="keys"><li><kbd>←</kbd><kbd>→</kbd> belok</li><li><kbd>Spasi</kbd> jengat</li><li><kbd>H</kbd> TIN!</li><li><kbd>P</kbd> jeda</li><li><kbd>M</kbd> suara</li><li><kbd>↓</kbd> rem</li></ul>
+  </aside>
+</main>
+<noscript>Game ini butuh JavaScript.</noscript>
+</body>
+</html>
